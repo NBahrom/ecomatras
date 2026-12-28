@@ -38,7 +38,7 @@ nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decor
 <header><div class="w">
 <a href="#top" aria-label="Ecomatras, на главную"><img src="img/logo.jpg" alt="Ecomatras" width="414" height="183"></a>
 <nav><a href="#catalog">Каталог</a><a href="#new">Новинки</a><a href="#tech">Технологии</a><a href="#shop">О нас</a><a href="#contacts">Контакты</a></nav>
-<a class="tel" href="tel:+998935051455">+998 93 505-14-55</a>
+<a class="tel" data-tel href="tel:+998935051455">+998 93 505-14-55</a>
 </div>
 <div class="salebar" id="salebar" hidden><div class="w"><span><b id="saletext"></b> <span class="left"></span></span><a href="#contacts">Связаться</a></div></div></header>
 
@@ -56,6 +56,7 @@ nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decor
 .ctl{position:absolute;z-index:4;left:0;right:0;bottom:14px;color:var(--wall)}.ctl .w{display:flex;align-items:center;gap:6px}
 .ctl button{width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;padding:0}
 .ctl .dot::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid currentColor}.ctl .dot[aria-current=true]::before{background:currentColor}
+.hero.code{background:var(--wall)}.hero.code .drift{display:none}.hero.code .slide{align-self:stretch}.hero.code .ctl .w{width:max-content;max-width:none;padding:0 6px;margin:0 auto;background:#ffffffe6;border-radius:30px}
 .snow,.branch,.gifts{display:none;pointer-events:none;position:absolute}
 .newyear .snow{display:block;inset:0;width:100%;height:100%;z-index:1}
 .newyear .branch{display:block;top:0;left:0;width:clamp(150px,19vw,280px);z-index:3}.newyear .branch.r{left:auto;right:0;transform:scaleX(-1)}
@@ -89,7 +90,7 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:20px;paddi
 .card{display:grid;grid-template-rows:auto auto 1fr auto;gap:12px}
 .card .im{background:var(--tint);border-radius:12px;padding:20px;position:relative}
 .card .im img{mix-blend-mode:multiply;width:100%;aspect-ratio:618/345;object-fit:contain}
-.off{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;font-weight:700;border-radius:8px;padding:4px 10px}
+.off.gold{background:#f3c14b;color:#2a1d00}.off{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;font-weight:700;border-radius:8px;padding:4px 10px}
 .card h3{font-size:25px}.card .for{color:var(--soft)}
 .card ul{margin:0;padding:0;list-style:none;font-size:17px}.card li{padding:5px 0;border-bottom:1px solid var(--line)}
 .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.pr b{font:700 28px/1.2 Geologica,Arial;white-space:nowrap}.pr s{color:var(--soft);white-space:nowrap}.pr small{flex-basis:100%;font-size:16px;color:var(--soft)}
@@ -109,7 +110,7 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:20px;paddi
 .adv{padding-top:0}
 .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(270px,auto));gap:18px;margin-top:30px}
 .why>div{position:relative;overflow:hidden;border-radius:18px;padding:clamp(18px,2.2vw,30px);display:flex;flex-direction:column;justify-content:space-between;gap:14px;font-size:clamp(18px,1.6vw,21px);line-height:1.25;font-weight:500}
-.why b{font:700 clamp(54px,6vw,84px)/.95 Geologica,Arial;display:block;letter-spacing:-.02em;white-space:nowrap}.why b small{font-size:.42em;letter-spacing:0;margin-right:.18em}.why b small+small,.why b .u{font-size:.42em;letter-spacing:0;margin:0 0 0 .18em}
+.why i{font-style:normal}.why b{font:700 clamp(54px,6vw,84px)/.95 Geologica,Arial;display:block;letter-spacing:-.02em;white-space:nowrap}.why b small{font-size:.42em;letter-spacing:0;margin-right:.18em}.why b small+small,.why b .u{font-size:.42em;letter-spacing:0;margin:0 0 0 .18em}
 .why .a{grid-column:span 2;grid-row:span 2;color:#fff;background:linear-gradient(#0c332a00 30%,#0c332aeb 88%),url(img/showroom.jpg) 50% 60%/cover;justify-content:flex-end;font-size:clamp(20px,2vw,26px)}.why .a b{font-size:clamp(92px,12vw,168px)}
 .why .b{background:var(--leaf);color:#10261f}
 .why .c{background:var(--tint)}.why .c svg{width:min(100%,170px);height:auto;align-self:flex-end;color:var(--wall)}
@@ -121,10 +122,10 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:20px;paddi
 </style>
 <section class="sec adv" id="why"><div class="w"><h2>Почему выбирают Ecomatras</h2>
 <div class="why">
-<div class="a"><p><b>10<span class="u">лет</span></b>на рынке, со своим шоурумом в Ташкенте</p></div>
-<div class="b"><b>99%</b><span>довольных покупателей</span></div>
-<div class="c"><p><b><small>до</small>3<span class="u">дней</span></b><span style="display:block;margin-top:8px">доставка</span></p><svg viewBox="0 0 170 84" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M28 66H8V12h96v54H64M104 28h30l28 20v18h-14M104 66h8"/><circle cx="46" cy="67" r="13" fill="#a9cf46"/><circle cx="130" cy="67" r="13" fill="#a9cf46"/><path d="M122 38h12l12 10h-24z" fill="#fff"/></svg></div>
-<div class="d"><b><small>до</small>10<span class="u">лет</span></b><span>гарантии на матрасы</span><img src="img/banner-latex.webp" alt="" loading="lazy"></div>
+<div class="a"><p><b><i data-f="years">10</i><span class="u">лет</span></b>на рынке, со своим шоурумом в Ташкенте</p></div>
+<div class="b"><b><i data-f="happy">99</i>%</b><span>довольных покупателей</span></div>
+<div class="c"><p><b><small>до</small><i data-f="delivery">3</i><span class="u">дней</span></b><span style="display:block;margin-top:8px">доставка</span></p><svg viewBox="0 0 170 84" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M28 66H8V12h96v54H64M104 28h30l28 20v18h-14M104 66h8"/><circle cx="46" cy="67" r="13" fill="#a9cf46"/><circle cx="130" cy="67" r="13" fill="#a9cf46"/><path d="M122 38h12l12 10h-24z" fill="#fff"/></svg></div>
+<div class="d"><b><small>до</small><i data-f="warranty">10</i><span class="u">лет</span></b><span>гарантии на матрасы</span><img src="img/banner-latex.webp" alt="" loading="lazy"></div>
 </div>
 <div class="pay"><p>Рассрочка через <strong>Uzum Nasiya</strong> и <strong>Zoodpay</strong></p><a class="btn" href="#contacts">Узнать условия</a></div>
 </div></section>
@@ -138,7 +139,7 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:20px;paddi
 .nov .go{justify-self:start;margin-top:6px;font-weight:600;color:var(--wall);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
 .nov .hit{position:absolute;z-index:1;top:16px;left:16px;background:var(--red);color:#fff;font-weight:700;font-size:16px;border-radius:8px;padding:4px 10px}
 .nov .lead{grid-column:span 2;background:radial-gradient(circle at 60% 30%,#2c7a5f,#12463a 60%,#0c332a);color:#fff;padding:clamp(22px,3vw,40px);align-content:space-between}
-.nov .lead h3{font-size:clamp(30px,3.6vw,44px)}.nov .lead p,.nov .lead .pr s,.nov .lead .pr small{color:#dcebe3;font-size:19px}.nov .lead .pr b{color:#fff;font-size:34px}.nov .lead img{aspect-ratio:auto;filter:drop-shadow(0 20px 16px #04201966);margin-block:26px 14px}
+.nov .lead h3{font-size:clamp(30px,3.6vw,44px)}.nov .lead p,.nov .lead .pr s,.nov .lead .pr small{color:#dcebe3;font-size:19px}.nov .lead .pr b{color:#fff;font-size:34px}.nov .lead img.flat{background:#fff;border-radius:12px;padding:12px}.nov .lead img{aspect-ratio:auto;filter:drop-shadow(0 20px 16px #04201966);margin-block:26px 14px}
 .nov .lead .btn{justify-self:start;margin-top:14px}
 @media(min-width:1001px){.nov .lead img{width:78%;margin:6px 0 10px auto}}
 @media(max-width:1000px) and (min-width:761px){.nov{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -165,13 +166,15 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:20px;paddi
 .media .cap{position:absolute;inset:auto 0 0;padding:34px 16px 13px;background:linear-gradient(#0000,#04201ad9);pointer-events:none}
 .media .play{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px;border-radius:50%;background:#fffffff0;color:var(--wall);display:grid;place-items:center;pointer-events:none}
 .snd{position:absolute;right:12px;top:12px;min-height:46px;border:0;border-radius:10px;background:#04201ac9;color:#fff;font:600 16px "Golos Text",Arial;padding:8px 14px;cursor:pointer}.snd[hidden]{display:none}
-@media(max-width:1000px) and (min-width:761px){.shop .w{grid-template-columns:minmax(220px,300px) minmax(0,1fr)}.shop .t{grid-column:2}.media>*{grid-column:2}.media .reel{grid-row:1/4}.media>:nth-child(4){grid-column:1;grid-row:4;aspect-ratio:auto;height:100%}.media>:nth-child(5){grid-row:4}}
+/* высоту блока задаёт вертикальное видео 9:16, плитки справа делят остаток поровну */
+@media(min-width:1181px){.shop .w{grid-template-columns:34% minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(150px,1fr) minmax(150px,1fr)}.shop .t{align-content:start;padding-left:6px}.media>:not(.reel){aspect-ratio:auto;height:100%}}
+@media(min-width:761px) and (max-width:1180px){.shop .w{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(150px,1fr) auto}.shop .t{grid-column:6/-1;align-content:start;padding-left:6px}.media .reel{grid-column:1/6;grid-row:1/3}.media>:nth-child(2){grid-column:6/-1;grid-row:2;aspect-ratio:auto;height:100%}.media>:nth-child(n+3){grid-column:span 4}}
 @media(max-width:760px){.shop .w{display:block}.shop .t{padding:0 0 22px}.shop .btn{width:100%}
 .media.sl>*{height:440px;aspect-ratio:auto;flex:0 0 76%}.media.sl .reel{flex-basis:248px}.shop .nav{color:#fff}.shop .nav button{border-color:#ffffff88}}
 </style>
 <section class="sec shop" id="shop"><div class="w">
 <div class="t"><h2>Приезжайте и полежите на матрасе</h2><p>В шоуруме можно сравнить модели и спросить специалиста фабрики. Он поможет подобрать жёсткость и не переплатить. Каждый матрас проверяем перед отправкой.</p>
-<div class="btns"><a class="btn" href="#map">Как нас найти</a><a class="btn ghost" href="tel:+998935051455">Позвонить</a></div></div>
+<div class="btns"><a class="btn" href="#map">Как нас найти</a><a class="btn ghost" data-call href="tel:+998935051455">Позвонить</a></div></div>
 <div class="media sl" id="media"></div><div class="nav" data-for="media"></div>
 </div></section>
 
@@ -212,7 +215,7 @@ footer{padding-block:26px 34px;font-size:16px;color:var(--soft)}footer .w{displa
 .dock{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:20;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}.dock .btn{padding:8px}.dock .call{background:var(--wall);color:#fff}}
 </style>
 <section class="sec order" id="contacts"><div class="w">
-<div class="l"><h2>Закажите матрас или спросите совета</h2><p>Оставьте номер, специалист перезвонит, поможет с выбором и назовёт точную цену. Консультация бесплатная.</p><p>Удобнее сразу поговорить?</p><a class="big" href="tel:+998935051455">+998 93 505-14-55</a></div>
+<div class="l"><h2>Закажите матрас или спросите совета</h2><p>Оставьте номер, специалист перезвонит, поможет с выбором и назовёт точную цену. Консультация бесплатная.</p><p>Удобнее сразу поговорить?</p><a class="big" data-tel href="tel:+998935051455">+998 93 505-14-55</a></div>
 <form id="form" novalidate>
 <label for="model">Матрас</label><select id="model"></select>
 <label for="name">Ваше имя</label><input id="name" autocomplete="name">
@@ -230,42 +233,53 @@ footer{padding-block:26px 34px;font-size:16px;color:var(--soft)}footer .w{displa
 @media(max-width:760px){.map{height:auto;display:flex;flex-direction:column}.map .fr{position:relative;height:340px}.addr{position:static;transform:none;width:auto;border-radius:0;box-shadow:none;padding:24px 16px 8px}}
 </style>
 <section class="map" aria-label="Карта проезда"><div class="fr" id="map"></div>
-<div class="addr"><h2>Ждём вас в шоуруме</h2><p>Ташкент, улица Сагбан, 186</p><a class="btn" id="route" target="_blank" rel="noopener" href="https://yandex.uz/maps/">Построить маршрут</a></div></section>
-<footer><div class="w"><span>Ecomatras, матрасы в Ташкенте</span><span>+998 93 505-14-55</span></div></footer>
-<div class="dock"><a class="btn call" href="tel:+998935051455">Позвонить</a><a class="btn" href="#contacts">Заказать</a></div>
+<div class="addr"><h2>Ждём вас в шоуруме</h2><p id="address">Ташкент, улица Сагбан, 186</p><p id="hours" hidden></p><a class="btn" id="route" target="_blank" rel="noopener" href="https://yandex.uz/maps/">Построить маршрут</a></div></section>
+<footer><div class="w"><span>Ecomatras, матрасы в Ташкенте</span><span data-tel>+998 93 505-14-55</span></div></footer>
+<div class="dock"><a class="btn call" data-call href="tel:+998935051455">Позвонить</a><a class="btn" href="#contacts">Заказать</a></div>
 
 <script src="config.js"></script>
+<script>document.write('<script src="data/config.js?'+Math.floor(Date.now()/60000)+'"><\/script>')</script>
+<script src="frame.js"></script>
 <script>{
-const $=i=>document.getElementById(i), C=window.ECO, M=C.models, fmt=n=>(Math.round(n/1000)*1000).toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0сум';
+const $=i=>document.getElementById(i), C=window.ECO, M=C.models.filter(m=>m.on!==false), X=C.extras.filter(m=>m.on!==false), esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'), fmt=n=>(Math.round(n/1000)*1000).toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0сум';
 const live=/(^|\.)ecomatras\.uz$/.test(location.hostname);
 const goal=n=>{if(live&&window.ym)ym(C.metrika,'reachGoal',n);if(live&&window.gtag)gtag('event',n)};
 const S={w:160,l:200,own:false,type:'all'};
 try{Object.assign(S,JSON.parse(localStorage.eco||'{}'))}catch{}
+if(!S.own&&!C.sizes.some(s=>s.w===S.w&&s.l===S.l)){const d=C.sizes.find(s=>s.w===160)||C.sizes[0];if(d){S.w=d.w;S.l=d.l}else S.own=true}
+// телефон, адрес и цифры берутся из настроек
+{const link='tel:'+C.phone.replace(/[^\d+]/g,''),text=ecoFrame.phoneText(C.phone);
+document.querySelectorAll('[data-tel],[data-call]').forEach(e=>{if(e.href)e.href=link;if('tel' in e.dataset)e.textContent=text});
+$('address').textContent=C.address;$('hours').textContent=C.hours;$('hours').hidden=!C.hours;
+document.querySelectorAll('[data-f]').forEach(e=>e.textContent=C.facts[e.dataset.f])}
 const area=()=>S.w*S.l/10000, size=()=>S.w+'\u00a0×\u00a0'+S.l;
 const TY=[['all','Все'],['spring','Пружинные'],['latex','Латекс'],['memory','Мемориформ'],['foam','Без пружин']];
-document.querySelector('[data-sizes]').innerHTML=C.sizes.map(s=>`<button type="button" data-s="${s}">${s[0]} × ${s[1]}</button>`).join('')+'<button type="button" data-s="own">Свой размер</button>';
-$('tabs').innerHTML=TY.map(t=>`<button type="button" data-t="${t[0]}">${t[1]}</button>`).join('');
-$('model').innerHTML='<option value="">Помогите выбрать</option>'+[...M,...C.extras].map(m=>`<option>${m.name}</option>`).join('');
-const price=m=>m.now?`<b>${fmt(m.now*area())}</b><s>${fmt(m.old*area())}</s>`:'<b>Цена по запросу</b>';
+document.querySelector('[data-sizes]').innerHTML=C.sizes.map(s=>`<button type="button" data-s="${s.w},${s.l}">${s.w} × ${s.l}</button>`).join('')+'<button type="button" data-s="own">Свой размер</button>';
+$('tabs').innerHTML=TY.filter(t=>t[0]==='all'||M.some(m=>m.type.includes(t[0]))).map(t=>`<button type="button" data-t="${t[0]}">${t[1]}</button>`).join('');
+$('model').innerHTML='<option value="">Помогите выбрать</option>'+[...M,...X].map(m=>`<option>${esc(m.name)}</option>`).join('');
+// цена модели за выбранный размер: своя для размера или по площади
+const cost=m=>{const o=!S.own&&m.prices?.[S.w+'x'+S.l];return o?.now?{now:o.now,old:o.old}:{now:m.now*area(),old:m.old*area()}};
+const price=m=>{const c=cost(m);return c.now?`<b>${fmt(c.now)}</b>${c.old>c.now?`<s>${fmt(c.old)}</s>`:''}`:'<b>Цена по запросу</b>'};
+const badge=m=>{const c=cost(m),k=m.badge,t=k==='discount'?(c.now&&c.old>c.now?`−${Math.floor(100-c.now/c.old*100+1e-9)}%`:''):k==='hit'?'Хит продаж':k==='new'?'Новинка':k==='text'?m.badgeText:'';return t?`<span class="off ${k==='discount'?'':'gold'}">${esc(t)}</span>`:''};
+const from=()=>{const s=!S.own&&C.sizes.find(s=>s.w===S.w&&s.l===S.l);if(s&&s.from)return s.from;const l=M.map(m=>cost(m).now).filter(Boolean);return l.length?Math.min(...l):0};
 function news(){
- const [a,...r]=C.novelty.map(n=>({...M.find(m=>m.name===n.name),...n}));
- const k=$('nov').scrollLeft;
- $('nov').innerHTML=`<article class="lead">${a.hit?'<span class="hit">Хит продаж</span>':''}<img src="${a.big}" alt="Матрас ${a.name} в разрезе" loading="lazy"><div><h3>${a.name}</h3><p>${a.about}</p><p class="pr">${price(a)}<small>за размер ${size()} см</small></p><a class="btn" href="#contacts" data-m="${a.name}">Заказать</a></div></article>`+
- r.map(m=>`<article>${m.hit?'<span class="hit">Хит продаж</span>':''}<img src="img/${m.img}.jpg" alt="Матрас ${m.name} в разрезе" loading="lazy"><h3>${m.name}</h3><p>${m.about}</p><p class="pr">${price(m)}<small>за размер ${size()} см</small></p><a class="go" href="#contacts" data-m="${m.name}">Заказать</a></article>`).join('')+
- C.extras.map(m=>`<article><img src="img/${m.img}.jpg" alt="" loading="lazy"><h3>${m.name}</h3><p>${m.about}</p><a class="go" href="#contacts" data-m="${m.name}">Узнать цену</a></article>`).join('');
+ const N=M.filter(m=>m.novelty),a=N.find(m=>m.novelty==='lead'),r=N.filter(m=>m!==a),k=$('nov').scrollLeft,hit=m=>m.noveltyTag?`<span class="hit">${esc(m.noveltyTag)}</span>`:'';
+ $('new').hidden=!N.length&&!X.length;
+ $('nov').innerHTML=(a?`<article class="lead">${hit(a)}<img class="${a.big?'':'flat'}" src="${esc(a.big||a.img)}" alt="Матрас ${esc(a.name)}" loading="lazy"><div><h3>${esc(a.name)}</h3><p>${esc(a.about)}</p><p class="pr">${price(a)}<small>за размер ${size()} см</small></p><a class="btn" href="#contacts" data-m="${esc(a.name)}">Заказать</a></div></article>`:'')+
+ r.map(m=>`<article>${hit(m)}<img src="${esc(m.img)}" alt="Матрас ${esc(m.name)}" loading="lazy"><h3>${esc(m.name)}</h3><p>${esc(m.about)}</p><p class="pr">${price(m)}<small>за размер ${size()} см</small></p><a class="go" href="#contacts" data-m="${esc(m.name)}">Заказать</a></article>`).join('')+
+ X.map(m=>`<article><img src="${esc(m.img)}" alt="" loading="lazy"><h3>${esc(m.name)}</h3><p>${esc(m.about)}</p>${m.price?`<p class="pr"><b>${fmt(m.price)}</b></p>`:''}<a class="go" href="#contacts" data-m="${esc(m.name)}">${m.price?'Заказать':'Узнать цену'}</a></article>`).join('');
  $('nov').scrollLeft=k;$('nov').dispatchEvent(new Event('scroll'));
 }
 function draw(){
- const a=area();
  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',S.own?b.dataset.s==='own':b.dataset.s===S.w+','+S.l));
  $('own').hidden=!S.own;
  document.querySelectorAll('[data-size]').forEach(e=>e.textContent=size());
- $('min').textContent=fmt(Math.min(...M.filter(m=>m.now).map(m=>m.now))*a);
+ {const f=from();$('min').textContent=f?fmt(f):'по запросу'}
  $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.type));
  const keep=$('grid').scrollLeft;
- $('grid').innerHTML=M.filter(m=>S.type==='all'||m.type.includes(S.type)).map(m=>`<article class="card"><div class="im"><img src="img/${m.img}.jpg" alt="Матрас ${m.name} в разрезе" loading="lazy">${m.now?`<span class="off">−${Math.floor(100-m.now/m.old*100)}%</span>`:''}</div>
-<div><h3>${m.name}</h3><p class="for">${m.about}</p></div><ul>${m.spec.map(x=>`<li>${x}</li>`).join('')}</ul>
-<div><p class="pr">${m.now?`<b>${fmt(m.now*a)}</b><s>${fmt(m.old*a)}</s>`:'<b>Цена по запросу</b>'}<small>за размер ${size()} см</small></p><a class="btn" href="#contacts" data-m="${m.name}">Заказать</a></div></article>`).join('');
+ $('grid').innerHTML=M.filter(m=>S.type==='all'||m.type.includes(S.type)).map(m=>`<article class="card"><div class="im"><img src="${esc(m.img)}" alt="Матрас ${esc(m.name)}" loading="lazy">${badge(m)}</div>
+<div><h3>${esc(m.name)}</h3><p class="for">${esc(m.about)}</p></div><ul>${m.spec.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<div><p class="pr">${price(m)}<small>за размер ${size()} см</small></p><a class="btn" href="#contacts" data-m="${esc(m.name)}">Заказать</a></div></article>`).join('');
  $('grid').scrollLeft=keep;news();$('grid').dispatchEvent(new Event('scroll'));
  try{localStorage.eco=JSON.stringify(S)}catch{}
 }
@@ -285,7 +299,7 @@ $('form').onsubmit=async e=>{e.preventDefault();const m=$('msg'),n=$('name').val
  const d=new FormData();d.append('formid','form1');d.append('Name',`${n} (${$('model').value||'нужен совет'}, ${S.w}x${S.l})`);d.append('Phone',p);
  const b=e.target.querySelector('button');b.disabled=true;m.textContent='Отправляем…';
  try{const r=await fetch(C.form,{method:'POST',body:d});if(!r.ok)throw 0;goal('lead');e.target.reset();m.textContent='Спасибо! Скоро перезвоним.'}
- catch{bad('Не отправилось. Позвоните: +998 93 505-14-55','phone')}b.disabled=false};
+ catch{bad('Не отправилось. Позвоните: '+ecoFrame.phoneText(C.phone),'phone')}b.disabled=false};
 let framed=true;try{framed=self!==top}catch{}
 // ---------- карта ----------
 {const m=C.map,ll=m.lon+','+m.lat;
@@ -296,17 +310,23 @@ $('map').innerHTML=framed&&!live?'<p class="stub">Здесь будет Янде
 // карта не перехватывает прокрутку страницы, пока на неё не нажали
 const sh=$('map').querySelector('.shield');if(sh){sh.onclick=()=>sh.hidden=true;$('map').onmouseleave=()=>sh.hidden=false}}
 // ---------- баннер ----------
-const today=new Date().toLocaleDateString('sv'), esc=t=>String(t??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
-const B=C.banners.filter(b=>b.on!==false&&(!b.from||b.from<=today)&&(!b.to||b.to>=today));
-if(C.season)$('hero').classList.add(C.season);
+const today=new Date().toLocaleDateString('sv');
+const act=l=>(l||[]).filter(b=>b.on!==false&&(!b.from||b.from<=today)&&(!b.to||b.to>=today));
+const codes=C.heroMode==='code'?act(C.codes).filter(b=>b.code):[], CODE=codes.length>0, B=CODE?codes:act(C.banners);
+if(CODE)$('hero').classList.add('code');else if(C.season)$('hero').classList.add(C.season);
 $('hero').hidden=!B.length;
-$('track').innerHTML=B.map((b,i)=>`<article class="slide" aria-label="${i+1} из ${B.length}"><div class="w"><div><h2>${esc(b.title)}</h2><p>${esc(b.text)}</p>${b.timer?'<div class="cd" role="timer"></div>':''}<a class="btn" href="${esc(b.link)}" data-b="${i}">${esc(b.button)}</a></div><div class="vis ${b.photo?'photo':''}"><img src="${esc(b.image)}" alt="${esc(b.alt)}">${b.tag?`<span class="tag">${esc(b.tag)}</span>`:''}</div></div></article>`).join('');
+if(CODE){
+ // баннеры из кода живут в отдельных окнах и не могут повлиять на сайт
+ const v={base:location.href.split(/[?#]/)[0],phone:C.phone,price:from()?fmt(from()):'',end:Date.parse(C.sale?.end||'')};
+ for(const b of B){const s=document.createElement('article');s.className='slide';$('track').append(s);
+  ecoFrame.mount(s,b.code,v,h=>{goal('banner');if(/^tel:/.test(h))location.href='tel:'+C.phone;else if(/^#[\w-]+$/.test(h))$(h.slice(1))?.scrollIntoView()})}
+}else $('track').innerHTML=B.map((b,i)=>`<article class="slide" aria-label="${i+1} из ${B.length}"><div class="w"><div><h2>${esc(b.title)}</h2><p>${esc(b.text)}</p>${b.timer?'<div class="cd" role="timer"></div>':''}<a class="btn" href="${esc(b.link)}" data-b="${i}">${esc(b.button)}</a></div><div class="vis ${b.photo?'photo':''}"><img src="${esc(b.image)}" alt="${esc(b.alt)}">${b.tag?`<span class="tag">${esc(b.tag)}</span>`:''}</div></div></article>`).join('');
 const T=$('track'), at=()=>Math.round(T.scrollLeft/T.clientWidth), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const go=i=>T.scrollTo({left:(i+B.length)%B.length*T.clientWidth,behavior:still?'auto':'smooth'});
 let auto=!still&&B.length>1, hover=false;
 if(B.length>1){
  const arr=d=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
- $('ctl').innerHTML=`<button type="button" data-n="-1" aria-label="Предыдущее предложение">${arr('M15 5l-7 7 7 7')}</button>`+B.map((b,i)=>`<button type="button" class="dot" data-i="${i}" aria-label="${esc(b.title)}"></button>`).join('')+`<button type="button" data-n="1" aria-label="Следующее предложение">${arr('M9 5l7 7-7 7')}</button>`;
+ $('ctl').innerHTML=`<button type="button" data-n="-1" aria-label="Предыдущее предложение">${arr('M15 5l-7 7 7 7')}</button>`+B.map((b,i)=>`<button type="button" class="dot" data-i="${i}" aria-label="${esc(b.title||b.name)}"></button>`).join('')+`<button type="button" data-n="1" aria-label="Следующее предложение">${arr('M9 5l7 7-7 7')}</button>`;
  const mark=()=>$('ctl').querySelectorAll('.dot').forEach((d,i)=>d.setAttribute('aria-current',i===at()));
  mark();T.addEventListener('scroll',mark,{passive:true});
  $('ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;auto=false;go(b.dataset.i?+b.dataset.i:at()+ +b.dataset.n)};
@@ -360,7 +380,7 @@ document.querySelectorAll('.nav').forEach(n=>{
  setInterval(()=>{if(run&&seen&&phone.matches&&!document.hidden)to(cur()+1)},3500);
 });
 // снег
-if(C.season==='newyear'&&!still){
+if(C.season==='newyear'&&!CODE&&!still){
  const c=$('snow'),x=c.getContext('2d');let F=[],seen=true;
  const fit=()=>{c.width=c.clientWidth;c.height=c.clientHeight;F=Array.from({length:Math.min(90,c.width/12|0)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:1+Math.random()*2.6,p:Math.random()*6}))};
  const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(c);
