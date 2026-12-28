@@ -26,58 +26,63 @@ header .w{display:flex;align-items:center;gap:28px;min-height:76px}
 header img{width:132px}nav{display:flex;gap:24px;margin-left:auto}
 nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decoration:underline}
 .tel{font:700 21px/1 Geologica,Arial,sans-serif;text-decoration:none;white-space:nowrap;padding:12px 0}
+.salebar{background:var(--red);color:#fff;font-size:17px}.salebar[hidden]{display:none}header .salebar .w{min-height:48px;justify-content:center;gap:8px 20px}.salebar .left{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}.salebar b{font-weight:500}
+.salebar a{font-weight:700;padding:10px 0;text-underline-offset:4px}
+.cd{margin:0 0 26px}.cd small{display:block;font-size:17px;color:#e2eee8;margin-bottom:8px}.cd div{display:flex;gap:8px}
+.cd span{background:#fff;color:var(--ink);border-radius:10px;width:76px;padding:9px 0 7px;text-align:center;font-size:15px;line-height:1.2}.cd b{display:block;font:700 32px/1.05 Geologica,Arial;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.salebar{font-size:15px}header .salebar .w{justify-content:space-between;min-height:44px}.cd{margin-bottom:18px}.cd span{width:auto;flex:1;padding:7px 0 5px}.cd b{font-size:27px}}
 @media(max-width:900px){nav{display:none}.tel{margin-left:auto}}
 @media(max-width:420px){header img{width:108px}.tel{font-size:17px}header .w{gap:10px}}
 </style>
 <div class="demo" id="demo" hidden>Макет нового сайта: заявки из формы никуда не отправляются</div>
 <header><div class="w">
 <a href="#top" aria-label="Ecomatras, на главную"><img src="img/logo.jpg" alt="Ecomatras" width="414" height="183"></a>
-<nav><a href="#catalog">Каталог</a><a href="#types">Как выбрать</a><a href="#shop">О нас</a><a href="#contacts">Контакты</a></nav>
+<nav><a href="#catalog">Каталог</a><a href="#new">Новинки</a><a href="#tech">Технологии</a><a href="#shop">О нас</a><a href="#contacts">Контакты</a></nav>
 <a class="tel" href="tel:+998935051455">+998 93 505-14-55</a>
-</div></header>
+</div>
+<div class="salebar" id="salebar" hidden><div class="w"><span><b id="saletext"></b> <span class="left"></span></span><a href="#catalog">Выбрать</a></div></div></header>
 
 <style>
-.hero{background:var(--wall);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.hero .txt{padding:clamp(28px,4.5vw,68px) clamp(16px,3.4vw,56px) clamp(28px,4vw,60px) max(16px,4vw,calc((100vw - 1240px)/2 + 4vw));display:grid;gap:20px;align-content:center}
-.hero h1{font-size:clamp(34px,4.5vw,56px)}
-.hero .pic{background:url(img/showroom.jpg) 45% 70%/cover;min-height:600px}
-.sale{color:var(--leaf);font-weight:600}
-fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:10px}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 72% 58%,#2c7a5f 0,#12463a 42%,#092a22 100%)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;z-index:2}.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start}
+.slide .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;min-height:clamp(560px,46vw,660px);padding-block:120px 110px}
+.slide h2{font-size:clamp(36px,4.9vw,64px);line-height:1.05}.slide p{font-size:20px;margin:18px 0 28px;max-width:34ch;color:#e2eee8}
+.slide .btn{min-height:60px;font-size:20px;padding-inline:32px}
+.vis{position:relative}.vis img{width:100%;filter:drop-shadow(0 26px 18px #04201955)}
+.vis.photo img{border-radius:16px;border:8px solid #fff;aspect-ratio:3/2;object-fit:cover;width:88%;margin-left:auto}
+.tag{position:absolute;left:3%;top:-12%;width:clamp(92px,10.5vw,142px);aspect-ratio:1;border-radius:50%;background:var(--red);display:grid;place-items:center;font:700 clamp(27px,3.1vw,42px)/1 Geologica,Arial;transform:rotate(-8deg);box-shadow:0 8px 20px #04201966}
+.drift{position:absolute;inset:auto 0 -1px;width:100%;height:clamp(110px,15vw,200px);z-index:1}
+.ctl{position:absolute;z-index:4;left:0;right:0;bottom:14px;color:var(--wall)}.ctl .w{display:flex;align-items:center;gap:6px}
+.ctl button{width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;padding:0}
+.ctl .dot::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid currentColor}.ctl .dot[aria-current=true]::before{background:currentColor}
+.snow,.branch,.gifts{display:none;pointer-events:none;position:absolute}
+.newyear .snow{display:block;inset:0;width:100%;height:100%;z-index:1}
+.newyear .branch{display:block;top:0;left:0;width:clamp(150px,19vw,280px);z-index:3}.newyear .branch.r{left:auto;right:0;transform:scaleX(-1)}
+.newyear .gifts{display:block;right:3vw;bottom:22px;width:clamp(110px,13vw,190px);z-index:3}
+@media(max-width:860px){.slide .w{grid-template-columns:minmax(0,1fr);align-content:start;min-height:0;padding-block:104px 78px;gap:30px}.slide h2{font-size:clamp(33px,9.4vw,52px)}.slide p{font-size:18px;margin:12px 0 20px}.slide .btn{width:100%}.vis{max-width:480px;width:88%}.vis.photo img{width:100%}.tag{left:auto;right:-6%;top:-16%}.newyear .branch{width:148px}.newyear .gifts{width:104px;bottom:12px;right:12px}}
+</style>
+<section class="hero" id="hero" aria-roledescription="карусель" aria-label="Предложения магазина">
+<svg class="drift" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#c9dcd6" d="M0 92C240 20 470 40 720 84s470 40 720-36v152H0z"/><path fill="#fff" d="M0 132c260-52 420-30 690 4s520 26 750-40v104H0z"/></svg>
+<div class="track" id="track" tabindex="0"></div>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+<img class="branch" src="img/ny-branch.svg" alt=""><img class="branch r" src="img/ny-branch.svg" alt=""><img class="gifts" src="img/ny-gifts.svg" alt="">
+<div class="ctl"><div class="w" id="ctl"></div></div>
+</section>
+
+<style>
+.sec#catalog{padding-top:clamp(30px,4vw,56px)}#catalog h1{font-size:clamp(30px,4.4vw,46px);max-width:26ch}
+.pick{background:var(--wall);color:#fff;border-radius:16px;padding:clamp(18px,2.6vw,32px);margin:26px 0 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:center}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:20px;padding:0;margin-bottom:12px}
 .sizes{display:flex;flex-wrap:wrap;gap:8px}
 .sizes button{min-height:50px;padding:8px 15px;border-radius:10px;border:2px solid #ffffff55;background:none;color:inherit;font:600 18px "Golos Text",Arial,sans-serif;cursor:pointer;white-space:nowrap}
 .sizes button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
 .own{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}.own[hidden]{display:none}
 .own input{width:96px;height:50px;border-radius:10px;border:2px solid #9ab3aa;font:600 18px "Golos Text",Arial;padding:0 12px;color:var(--ink);background:#fff}
-.from{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
-.from b{font:700 clamp(28px,3vw,38px)/1.1 Geologica,Arial;display:block;white-space:nowrap}.from span{color:#d3e3dc}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .pic{min-height:0;height:34vw;order:-1;background-position:50% 66%}.hero .txt{padding-inline:16px;padding-top:24px}.from .btn{width:100%}}
-@media(max-width:520px){.hero .txt{gap:14px;padding-top:20px}.hero .sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.hero .sizes button{padding:6px 4px;font-size:17px}.hero .sizes button:last-child{grid-column:span 2}}
-</style>
-<main id="top">
-<section class="hero"><div class="txt">
-<h1>Матрасы от производителя в Ташкенте</h1>
-<p class="sale">Предновогодние скидки до 40%</p>
-<fieldset><legend>Выберите размер кровати, см</legend><div class="sizes" data-sizes></div>
-<div class="own" id="own" hidden><label for="ow">Ширина</label><input id="ow" type="number" inputmode="numeric" min="60" max="220" value="160"><label for="ol">Длина</label><input id="ol" type="number" inputmode="numeric" min="120" max="220" value="200"></div></fieldset>
-<div class="from"><p><span>Цена за <i data-size style="font-style:normal"></i> от</span><b id="min"></b></p><a class="btn" href="#catalog">Посмотреть модели</a></div>
-</div><div class="pic" role="img" aria-label="Шоурум Ecomatras: кровати с матрасами"></div></section>
-
-<style>
-.facts{background:var(--deep);color:#fff}.facts .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px;padding-block:26px}
-.facts b{display:block;font:700 24px/1.2 Geologica,Arial}.facts span{color:#c4d6ce;font-size:17px}
-@media(max-width:760px){.facts .w{grid-template-columns:repeat(2,minmax(0,1fr))}.facts b{font-size:21px}}
-</style>
-<section class="facts" aria-label="Условия"><div class="w">
-<p><b>До 3 дней</b><span>доставка на дом</span></p>
-<p><b>Рассрочка</b><span>Zoodpay и Uzum Nasiya</span></p>
-<p><b>3–7 лет</b><span>гарантия, зависит от модели</span></p>
-<p><b>10 лет</b><span>на рынке</span></p>
-</div></section>
-
-<style>
-.head{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end;justify-content:space-between;margin-bottom:26px}
-.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:30px}
-.bar label{font-weight:600}.bar select{height:50px;border:2px solid var(--wall);border-radius:10px;font:600 18px "Golos Text",Arial;padding:0 12px;background:#fff;color:var(--ink)}
+.from b{font:700 clamp(28px,3vw,38px)/1.15 Geologica,Arial;display:block;white-space:nowrap}.from span{color:#d3e3dc}
+@media(max-width:860px){.pick{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.pick{margin-inline:-16px;border-radius:0}.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.sizes button{padding:6px 4px;font-size:17px}.sizes button:last-child{grid-column:span 2}}
+.bar{margin-bottom:30px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{min-height:50px;padding:8px 16px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:500 17px "Golos Text",Arial;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--wall);border-color:var(--wall);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:34px 26px}
@@ -91,48 +96,98 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bot
 .card .btn{width:100%;margin-top:12px}.note{margin-top:30px;color:var(--soft);max-width:66ch}
 </style>
 <section class="sec" id="catalog"><div class="w">
-<div class="head"><h2>Каталог матрасов</h2></div>
-<div class="bar"><label for="sel">Размер, см</label><select id="sel"></select><div class="tabs" id="tabs" role="group" aria-label="Тип матраса"></div></div>
-<div class="grid" id="grid"></div>
+<h1>Матрасы от производителя в Ташкенте</h1>
+<div class="pick"><fieldset><legend>Выберите размер кровати, см</legend><div class="sizes" data-sizes></div>
+<div class="own" id="own" hidden><label for="ow">Ширина</label><input id="ow" type="number" inputmode="numeric" min="60" max="220" value="160"><label for="ol">Длина</label><input id="ol" type="number" inputmode="numeric" min="120" max="220" value="200"></div></fieldset>
+<p class="from"><span>Цена за <span data-size></span> от</span><b id="min"></b></p></div>
+<div class="bar"><div class="tabs" id="tabs" role="group" aria-label="Тип матраса"></div></div>
+<div class="grid sl" id="grid"></div><div class="nav" data-for="grid"></div>
 <p class="note">Цена рассчитана по площади матраса. Точную стоимость и срок изготовления подтвердит специалист по телефону.</p>
 </div></section>
 
 <style>
-.types{background:var(--tint)}.types .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:32px}
-.types img{mix-blend-mode:multiply;width:100%;aspect-ratio:618/345;object-fit:contain}.types h3{font-size:25px;margin:16px 0 8px}
-.types button{background:none;border:0;padding:12px 0;font:600 18px "Golos Text",Arial;color:var(--wall);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-@media(max-width:760px){.types .g{grid-template-columns:minmax(0,1fr)}}
+.adv{text-align:center;padding-bottom:clamp(30px,4vw,56px)}
+.adv .row{display:flex;justify-content:center;align-items:center;margin-top:44px;position:relative}
+.adv .row::after{content:"";position:absolute;z-index:0;left:4%;right:4%;bottom:-34px;height:70px;border-radius:50%;background:radial-gradient(closest-side,#12463a38,#12463a00)}
+.adv p{position:relative;z-index:2;flex:0 1 264px;aspect-ratio:1;border-radius:50%;display:grid;align-content:center;justify-items:center;color:#fff;font-weight:600;font-size:clamp(16px,1.6vw,20px);line-height:1.2;background:radial-gradient(circle at 34% 22%,#3d8a5c 0,#1c5f49 46%,#12463a 100%);box-shadow:inset 0 0 0 7px #ffffff1f}
+.adv p b{font:700 clamp(60px,7.4vw,96px)/1 Geologica,Arial;color:var(--leaf);margin-block:4px}
+.adv i{position:relative;z-index:1;flex:0 0 74px;height:74px;border-radius:50%;margin-inline:-12px;background:linear-gradient(#eaf4cf,#bfdc77)}.adv i:nth-of-type(2){transform:translateY(26px)}
+.adv .pay{margin-top:58px;font-size:20px}
+@media(max-width:760px){.adv .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}.adv i{display:none}.adv p{font-size:16px}.adv p b{font-size:58px}.adv .pay{margin-top:44px;font-size:18px}}
 </style>
-<section class="sec types" id="types"><div class="w"><h2>Как выбрать матрас</h2><div class="g">
-<div><img src="img/medium-mf2.jpg" alt="Матрас с независимыми пружинами в разрезе" loading="lazy"><h3>Независимые пружины</h3><p>Каждая пружина в отдельном чехле, поэтому матрас не скрипит и служит дольше.</p><button data-go="spring">Показать модели</button></div>
-<div><img src="img/bio-latex.jpg" alt="Матрас с латексом в разрезе" loading="lazy"><h3>Натуральный латекс</h3><p>Упругий материал: мягко пружинит и поддерживает спину по всей длине.</p><button data-go="latex">Показать модели</button></div>
-<div><img src="img/visco.jpg" alt="Матрас с мемориформом в разрезе" loading="lazy"><h3>Мемориформ</h3><p>Размягчается от тепла тела, принимает его форму и поддерживает спящего.</p><button data-go="memory">Показать модели</button></div>
+<section class="sec adv" id="why"><div class="w"><h2>Почему выбирают Ecomatras</h2>
+<div class="row"><p>На рынке<b>10</b>лет</p><i></i><p><b>99%</b>довольных<br>покупателей</p><i></i><p>Гарантия до<b>10</b>лет</p><i></i><p>Доставка до<b>3</b>дней</p></div>
+<div class="pay">Можно в рассрочку через <strong>Uzum Nasiya</strong> и <strong>Zoodpay</strong></div></div></section>
+
+<style>
+.new{background:var(--tint)}
+.nov{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:30px}
+.nov article{background:#fff;border-radius:16px;padding:22px;display:grid;gap:6px;align-content:start;position:relative}
+.nov h3{font-size:22px}.nov p{font-size:17px;color:var(--soft)}.nov .pr b{font-size:25px;color:var(--ink)}
+.nov img{width:100%;aspect-ratio:3/2;object-fit:contain;margin-bottom:8px}
+.nov .go{justify-self:start;margin-top:6px;font-weight:600;color:var(--wall);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.nov .hit{position:absolute;z-index:1;top:16px;left:16px;background:var(--red);color:#fff;font-weight:700;font-size:16px;border-radius:8px;padding:4px 10px}
+.nov .lead{grid-column:span 2;background:radial-gradient(circle at 60% 30%,#2c7a5f,#12463a 60%,#0c332a);color:#fff;padding:clamp(22px,3vw,40px);align-content:space-between}
+.nov .lead h3{font-size:clamp(30px,3.6vw,44px)}.nov .lead p,.nov .lead .pr s,.nov .lead .pr small{color:#dcebe3;font-size:19px}.nov .lead .pr b{color:#fff;font-size:34px}.nov .lead img{aspect-ratio:auto;filter:drop-shadow(0 20px 16px #04201966);margin-block:26px 14px}
+.nov .lead .btn{justify-self:start;margin-top:14px}
+@media(min-width:1001px){.nov .lead img{width:78%;margin:6px 0 10px auto}}
+@media(max-width:1000px) and (min-width:761px){.nov{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nav{display:none}
+@media(max-width:760px){
+.sl{display:flex!important;gap:14px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;overscroll-behavior-x:contain}.sl::-webkit-scrollbar{display:none}
+.sl>*{flex:0 0 84%;scroll-snap-align:start}
+.nov article{align-content:start}.nov .lead{align-content:space-between}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px;color:var(--wall);font-weight:600}
+.nav button{width:52px;height:48px;border:2px solid var(--wall);border-radius:10px;background:none;color:inherit;display:grid;place-items:center;padding:0;cursor:pointer}
+}
+</style>
+<section class="sec new" id="new"><div class="w"><h2>Новинки сезона</h2><div class="nov sl" id="nov"></div><div class="nav" data-for="nov"></div></div></section>
+
+<style>
+.shop{background:var(--wall);color:#fff}
+.shop .w{display:grid;grid-template-columns:minmax(260px,33%) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.shop .t{grid-column:2/-1;grid-row:1;display:grid;gap:14px;align-content:center;padding:0 0 14px clamp(0px,2vw,24px)}.shop p{color:#dce9e3;max-width:60ch}.shop .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.media{display:contents}
+.media>*{position:relative;border-radius:14px;overflow:hidden;background:#0c332a;margin:0;padding:0;border:0;display:block;color:#fff;font:600 17px/1.3 "Golos Text",Arial;text-align:left}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.media>*{aspect-ratio:16/9;width:100%}.media .reel{grid-column:1;grid-row:1/4;aspect-ratio:9/16;align-self:start}
+.media button.vid{cursor:pointer}
+.media .cap{position:absolute;inset:auto 0 0;padding:34px 16px 13px;background:linear-gradient(#0000,#04201ad9);pointer-events:none}
+.media .play{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px;border-radius:50%;background:#fffffff0;color:var(--wall);display:grid;place-items:center;pointer-events:none}
+.snd{position:absolute;right:12px;top:12px;min-height:46px;border:0;border-radius:10px;background:#04201ac9;color:#fff;font:600 16px "Golos Text",Arial;padding:8px 14px;cursor:pointer}.snd[hidden]{display:none}
+@media(max-width:1000px) and (min-width:761px){.shop .w{grid-template-columns:minmax(220px,300px) minmax(0,1fr)}.shop .t{grid-column:2}.media>*{grid-column:2}.media .reel{grid-row:1/4}.media>:nth-child(4){grid-column:1;grid-row:4;aspect-ratio:auto;height:100%}.media>:nth-child(5){grid-row:4}}
+@media(max-width:760px){.shop .w{display:block}.shop .t{padding:0 0 22px}.shop .btn{width:100%}
+.media.sl>*{height:440px;aspect-ratio:auto;flex:0 0 76%}.media.sl .reel{flex-basis:248px}.shop .nav{color:#fff}.shop .nav button{border-color:#ffffff88}}
+</style>
+<section class="sec shop" id="shop"><div class="w">
+<div class="t"><h2>Приезжайте и полежите на матрасе</h2><p>В шоуруме можно сравнить модели и спросить специалиста фабрики. Он поможет подобрать жёсткость и не переплатить. Каждый матрас проверяем перед отправкой.</p>
+<div class="btns"><a class="btn" href="#map">Как нас найти</a><a class="btn ghost" href="tel:+998935051455">Позвонить</a></div></div>
+<div class="media sl" id="media"></div><div class="nav" data-for="media"></div>
+</div></section>
+
+<style>
+.part .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.part figure{margin:0;border:2px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,36px) 12px clamp(14px,2vw,24px);display:grid;justify-items:center;gap:18px;grid-template-rows:1fr auto}
+.part img{height:clamp(64px,11vw,130px);width:88%;object-fit:contain;mix-blend-mode:multiply}.part figcaption{font-weight:600;font-size:clamp(15px,1.6vw,20px);text-align:center}
+@media(max-width:760px){.part .g{gap:10px}}
+</style>
+<section class="sec part" id="partners"><div class="w"><h2>Наши партнёры</h2><div class="g">
+<figure><img src="img/p-simma.jpg" alt=""><figcaption>Simma Hotel</figcaption></figure><figure><img src="img/p-konstantin.jpg" alt=""><figcaption>Konstantin</figcaption></figure><figure><img src="img/p-shaxriston.jpg" alt=""><figcaption>Shaxriston</figcaption></figure>
 </div></div></section>
 
 <style>
-.shop{background:var(--wall);color:#fff}.shop .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.shop img{border-radius:12px;width:100%}.shop .t{display:grid;gap:18px}.shop p{color:#dce9e3}.shop .btns{display:flex;flex-wrap:wrap;gap:12px}
-.part{display:flex;flex-wrap:wrap;gap:20px 60px;align-items:center;padding-block:34px}.part img{height:84px;width:auto;mix-blend-mode:multiply}.part p{font-weight:600;font-size:20px}
-@media(max-width:760px){.shop .w{grid-template-columns:minmax(0,1fr)}.shop .btn{width:100%}.part{gap:18px 34px}.part p{flex-basis:100%}.part img{height:60px}}
+.tech{background:var(--tint)}.tech h2{max-width:28ch}.tech .g{display:grid;gap:26px;margin-top:36px}
+.tech article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,4vw,60px);align-items:center;background:#fff;border-radius:18px;overflow:hidden}
+.tech article:nth-child(2) img{order:2}.tech img{width:100%;height:100%;min-height:270px;object-fit:cover}
+.tech .x{padding:clamp(20px,3vw,40px)}.tech article:nth-child(odd) .x{padding-left:0}.tech article:nth-child(2) .x{padding-right:0}
+.tech h3{font-size:clamp(25px,2.8vw,34px);margin-bottom:12px}.tech p{max-width:52ch}
+.tech button{background:none;border:0;padding:14px 0 6px;font:600 18px "Golos Text",Arial;color:var(--wall);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(max-width:760px){.tech article{grid-template-columns:minmax(0,1fr);gap:0}.tech article .x{padding:18px 20px 14px!important}.tech article:nth-child(2) img{order:0}.tech img{min-height:0;aspect-ratio:16/9}}
 </style>
-<section class="sec shop" id="shop"><div class="w">
-<img src="img/showroom2.jpg" alt="Зал магазина Ecomatras" loading="lazy" width="1184" height="889">
-<div class="t"><h2>Приезжайте и полежите на матрасе</h2><p>В шоуруме можно сравнить модели и спросить специалиста фабрики. Он поможет подобрать жёсткость и не переплатить.</p><p>Каждый матрас проверяем перед отправкой, на материалы есть сертификаты качества.</p><p><strong>Ташкент, улица Сагбан, 186</strong></p>
-<div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://yandex.uz/maps/?text=%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A1%D0%B0%D0%B3%D0%B1%D0%B0%D0%BD%2C%20186">Открыть на карте</a><a class="btn ghost" href="tel:+998935051455">Позвонить</a></div></div>
-</div></section>
-<div class="w part"><p>Наши партнёры</p><img src="img/p-simma.jpg" alt="Simma Hotel"><img src="img/p-konstantin.jpg" alt="Konstantin"><img src="img/p-shaxriston.jpg" alt="Shaxriston"></div>
-
-<style>
-.more{padding-top:20px}.more .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:28px}
-.more .im{background:var(--tint);border-radius:12px;padding:16px;margin-bottom:12px}.more .im img{mix-blend-mode:multiply;width:100%;aspect-ratio:4/3;object-fit:contain}
-.more h3{font-size:20px;margin-bottom:6px}.more p{font-size:17px;color:var(--soft)}
-@media(max-width:900px){.more .g{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
-</style>
-<section class="sec more"><div class="w"><h2>Подушки и бельё</h2><div class="g">
-<div><div class="im"><img src="img/pillow-visco.jpg" alt="" loading="lazy"></div><h3>Ортопедическая Visco</h3><p>Чехол из бамбука, сделано в Турции</p></div>
-<div><div class="im"><img src="img/pillow-latex.jpg" alt="" loading="lazy"></div><h3>Подушка Latex</h3><p>Чехол супер-сатин, 65 × 45 см</p></div>
-<div><div class="im"><img src="img/pillow-hollow.jpg" alt="" loading="lazy"></div><h3>Подушка Холофайбер</h3><p>Чехол супер-сатин, 65 × 45 см</p></div>
-<div><div class="im"><img src="img/cover.jpg" alt="" loading="lazy"></div><h3>Наматрасники и бельё</h3><p>Ткань супер-сатин</p></div>
+<section class="sec tech" id="tech"><div class="w"><h2>Современные технологии изготовления матрасов</h2><div class="g">
+<article><img src="img/tech-spring.jpg" alt="Блок независимых пружин крупным планом" loading="lazy"><div class="x"><h3>Независимая пружина</h3><p>Пружины изолированы друг от друга в специальных полотняных мешочках. Это увеличивает срок службы, и ваш матрас не будет скрипеть.</p><button data-go="spring">Матрасы с пружинами</button></div></article>
+<article><img src="img/tech-latex.jpg" alt="Слой натурального латекса крупным планом" loading="lazy"><div class="x"><h3>Натуральный латекс</h3><p>Матрасы из натурального латекса имеют великолепную эластичность и продуманный дизайн, которые обеспечивают не только комфорт, но и ортопедический эффект.</p><button data-go="latex">Матрасы с латексом</button></div></article>
+<article><img src="img/tech-memory.jpg" alt="Слой мемориформа крупным планом" loading="lazy"><div class="x"><h3>Мемориформ</h3><p>Суперэластичный материал размягчается при нагрузке и от тепла. Он принимает форму тела и обеспечивает идеальную поддержку спящего.</p><button data-go="memory">Матрасы с мемориформом</button></div></article>
 </div></div></section>
 
 <style>
@@ -155,7 +210,18 @@ footer{padding-block:26px 34px;font-size:16px;color:var(--soft)}footer .w{displa
 <button class="btn" type="submit">Заказать</button><p id="msg" role="status"></p>
 </form></div></section>
 </main>
-<footer><div class="w"><span>Ecomatras, матрасы в Ташкенте</span><span>Улица Сагбан, 186</span></div></footer>
+<style>
+.map{position:relative;height:clamp(340px,36vw,500px);background:#dfe8e1;overflow:hidden}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.map .shield{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;padding:0}.map .shield[hidden]{display:none}
+.map .stub{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:16px;color:var(--soft)}
+.addr{position:absolute;left:max(16px,calc((100vw - 1240px)/2 + 4vw));top:50%;transform:translateY(-50%);width:330px;background:#fff;border-radius:14px;padding:26px;box-shadow:0 10px 30px #0c332a33;display:grid;gap:12px}
+.addr h2{font-size:26px}.addr .btn{margin-top:4px}
+@media(max-width:760px){.map{height:auto;display:flex;flex-direction:column}.map .fr{position:relative;height:340px}.addr{position:static;transform:none;width:auto;border-radius:0;box-shadow:none;padding:24px 16px 8px}}
+</style>
+<section class="map" aria-label="Карта проезда"><div class="fr" id="map"></div>
+<div class="addr"><h2>Ждём вас в шоуруме</h2><p>Ташкент, улица Сагбан, 186</p><a class="btn" id="route" target="_blank" rel="noopener" href="https://yandex.uz/maps/">Построить маршрут</a></div></section>
+<footer><div class="w"><span>Ecomatras, матрасы в Ташкенте</span><span>+998 93 505-14-55</span></div></footer>
 <div class="dock"><a class="btn call" href="tel:+998935051455">Позвонить</a><a class="btn" href="#contacts">Заказать</a></div>
 
 <script src="config.js"></script>
@@ -168,28 +234,37 @@ try{Object.assign(S,JSON.parse(localStorage.eco||'{}'))}catch{}
 const area=()=>S.w*S.l/10000, size=()=>S.w+'\u00a0×\u00a0'+S.l;
 const TY=[['all','Все'],['spring','Пружинные'],['latex','Латекс'],['memory','Мемориформ'],['foam','Без пружин']];
 document.querySelector('[data-sizes]').innerHTML=C.sizes.map(s=>`<button type="button" data-s="${s}">${s[0]} × ${s[1]}</button>`).join('')+'<button type="button" data-s="own">Свой размер</button>';
-$('sel').innerHTML=C.sizes.map(s=>`<option value="${s}">${s[0]} × ${s[1]}</option>`).join('')+'<option value="own">Свой размер</option>';
 $('tabs').innerHTML=TY.map(t=>`<button type="button" data-t="${t[0]}">${t[1]}</button>`).join('');
-$('model').innerHTML='<option value="">Помогите выбрать</option>'+M.map(m=>`<option>${m.name}</option>`).join('');
+$('model').innerHTML='<option value="">Помогите выбрать</option>'+[...M,...C.extras].map(m=>`<option>${m.name}</option>`).join('');
+const price=m=>m.now?`<b>${fmt(m.now*area())}</b><s>${fmt(m.old*area())}</s>`:'<b>Цена по запросу</b>';
+function news(){
+ const [a,...r]=C.novelty.map(n=>({...M.find(m=>m.name===n.name),...n}));
+ const k=$('nov').scrollLeft;
+ $('nov').innerHTML=`<article class="lead">${a.hit?'<span class="hit">Хит продаж</span>':''}<img src="${a.big}" alt="Матрас ${a.name} в разрезе" loading="lazy"><div><h3>${a.name}</h3><p>${a.about}</p><p class="pr">${price(a)}<small>за размер ${size()} см</small></p><a class="btn" href="#contacts" data-m="${a.name}">Заказать</a></div></article>`+
+ r.map(m=>`<article>${m.hit?'<span class="hit">Хит продаж</span>':''}<img src="img/${m.img}.jpg" alt="Матрас ${m.name} в разрезе" loading="lazy"><h3>${m.name}</h3><p>${m.about}</p><p class="pr">${price(m)}<small>за размер ${size()} см</small></p><a class="go" href="#contacts" data-m="${m.name}">Заказать</a></article>`).join('')+
+ C.extras.map(m=>`<article><img src="img/${m.img}.jpg" alt="" loading="lazy"><h3>${m.name}</h3><p>${m.about}</p><a class="go" href="#contacts" data-m="${m.name}">Узнать цену</a></article>`).join('');
+ $('nov').scrollLeft=k;$('nov').dispatchEvent(new Event('scroll'));
+}
 function draw(){
  const a=area();
  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',S.own?b.dataset.s==='own':b.dataset.s===S.w+','+S.l));
- $('sel').value=S.own?'own':S.w+','+S.l; $('own').hidden=!S.own;
+ $('own').hidden=!S.own;
  document.querySelectorAll('[data-size]').forEach(e=>e.textContent=size());
  $('min').textContent=fmt(Math.min(...M.filter(m=>m.now).map(m=>m.now))*a);
  $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.type));
+ const keep=$('grid').scrollLeft;
  $('grid').innerHTML=M.filter(m=>S.type==='all'||m.type.includes(S.type)).map(m=>`<article class="card"><div class="im"><img src="img/${m.img}.jpg" alt="Матрас ${m.name} в разрезе" loading="lazy">${m.now?`<span class="off">−${Math.floor(100-m.now/m.old*100)}%</span>`:''}</div>
 <div><h3>${m.name}</h3><p class="for">${m.about}</p></div><ul>${m.spec.map(x=>`<li>${x}</li>`).join('')}</ul>
 <div><p class="pr">${m.now?`<b>${fmt(m.now*a)}</b><s>${fmt(m.old*a)}</s>`:'<b>Цена по запросу</b>'}<small>за размер ${size()} см</small></p><a class="btn" href="#contacts" data-m="${m.name}">Заказать</a></div></article>`).join('');
+ $('grid').scrollLeft=keep;news();$('grid').dispatchEvent(new Event('scroll'));
  try{localStorage.eco=JSON.stringify(S)}catch{}
 }
 function pick(v){if(v==='own')S.own=true;else{S.own=false;[S.w,S.l]=v.split(',').map(Number);$('ow').value=S.w;$('ol').value=S.l}draw();goal('size')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-s],[data-t],[data-m],[data-go],a[href^="tel:"]');if(!b)return;
- if(b.dataset.s)pick(b.dataset.s);else if(b.dataset.t){S.type=b.dataset.t;draw()}
+ if(b.dataset.s)pick(b.dataset.s);else if(b.dataset.t){S.type=b.dataset.t;draw();$('grid').scrollTo({left:0,behavior:'instant'})}
  else if(b.dataset.m){$('model').value=b.dataset.m;setTimeout(()=>$('name').focus({preventScroll:true}),500)}
- else if(b.dataset.go){S.type=b.dataset.go;draw();$('catalog').scrollIntoView()}
+ else if(b.dataset.go){S.type=b.dataset.go;draw();$('grid').scrollTo({left:0,behavior:'instant'});$('catalog').scrollIntoView()}
  else goal('call')});
-$('sel').onchange=e=>{pick(e.target.value);if(S.own){$('top').scrollIntoView();$('ow').focus({preventScroll:true})}};
 for(const[i,k,a,b]of[['ow','w',60,220],['ol','l',120,220]])$(i).oninput=e=>{const v=+e.target.value;if(v>=a&&v<=b){S[k]=v;draw()}};
 $('ow').value=S.w;$('ol').value=S.l;
 $('form').onsubmit=async e=>{e.preventDefault();const m=$('msg'),n=$('name').value.trim();let p=$('phone').value.replace(/\D/g,'');if(p.length===9)p='998'+p;
@@ -201,6 +276,87 @@ $('form').onsubmit=async e=>{e.preventDefault();const m=$('msg'),n=$('name').val
  const b=e.target.querySelector('button');b.disabled=true;m.textContent='Отправляем…';
  try{const r=await fetch(C.form,{method:'POST',body:d});if(!r.ok)throw 0;goal('lead');e.target.reset();m.textContent='Спасибо! Скоро перезвоним.'}
  catch{bad('Не отправилось. Позвоните: +998 93 505-14-55','phone')}b.disabled=false};
+let framed=true;try{framed=self!==top}catch{}
+// ---------- карта ----------
+{const m=C.map,ll=m.lon+','+m.lat;
+$('route').href=`https://yandex.uz/maps/?rtext=~${m.lat},${m.lon}&rtt=auto`;
+// внутри чужого окна предпросмотра карта заблокирована, на сайте и локально она работает
+$('map').innerHTML=framed&&!live?'<p class="stub">Здесь будет Яндекс Карта.<br>В этом предпросмотре сторонние карты не загружаются.</p>':
+`<iframe src="https://yandex.uz/map-widget/v1/?ll=${ll}&z=${m.zoom}&pt=${ll},pm2rdl&lang=ru_RU" title="Ecomatras на Яндекс Картах" loading="lazy" allowfullscreen></iframe><button type="button" class="shield" aria-label="Включить управление картой"></button>`;
+// карта не перехватывает прокрутку страницы, пока на неё не нажали
+const sh=$('map').querySelector('.shield');if(sh){sh.onclick=()=>sh.hidden=true;$('map').onmouseleave=()=>sh.hidden=false}}
+// ---------- баннер ----------
+const today=new Date().toLocaleDateString('sv'), esc=t=>String(t??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const B=C.banners.filter(b=>b.on!==false&&(!b.from||b.from<=today)&&(!b.to||b.to>=today));
+if(C.season)$('hero').classList.add(C.season);
+$('hero').hidden=!B.length;
+$('track').innerHTML=B.map((b,i)=>`<article class="slide" aria-label="${i+1} из ${B.length}"><div class="w"><div><h2>${esc(b.title)}</h2><p>${esc(b.text)}</p>${b.timer?'<div class="cd" role="timer"></div>':''}<a class="btn" href="${esc(b.link)}" data-b="${i}">${esc(b.button)}</a></div><div class="vis ${b.photo?'photo':''}"><img src="${esc(b.image)}" alt="${esc(b.alt)}">${b.tag?`<span class="tag">${esc(b.tag)}</span>`:''}</div></div></article>`).join('');
+const T=$('track'), at=()=>Math.round(T.scrollLeft/T.clientWidth), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const go=i=>T.scrollTo({left:(i+B.length)%B.length*T.clientWidth,behavior:still?'auto':'smooth'});
+let auto=!still&&B.length>1, hover=false;
+if(B.length>1){
+ const arr=d=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+ $('ctl').innerHTML=`<button type="button" data-n="-1" aria-label="Предыдущее предложение">${arr('M15 5l-7 7 7 7')}</button>`+B.map((b,i)=>`<button type="button" class="dot" data-i="${i}" aria-label="${esc(b.title)}"></button>`).join('')+`<button type="button" data-n="1" aria-label="Следующее предложение">${arr('M9 5l7 7-7 7')}</button>`;
+ const mark=()=>$('ctl').querySelectorAll('.dot').forEach((d,i)=>d.setAttribute('aria-current',i===at()));
+ mark();T.addEventListener('scroll',mark,{passive:true});
+ $('ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;auto=false;go(b.dataset.i?+b.dataset.i:at()+ +b.dataset.n)};
+ $('hero').onpointerenter=()=>hover=true;$('hero').onpointerleave=()=>hover=false;
+ for(const x of['pointerdown','wheel','keydown','focusin'])T.addEventListener(x,e=>{if(x!=='wheel'||e.deltaX)auto=false},{passive:true});
+ setInterval(()=>{if(auto&&!hover&&!document.hidden&&scrollY<innerHeight/2)go(at()+1)},(C.bannerSeconds||7)*1000);
+}
+T.addEventListener('click',e=>{if(e.target.closest('[data-b]'))goal('banner')});
+// ---------- таймер акции: считает до настоящей даты из настроек ----------
+{const end=Date.parse(C.sale?.end||''),w=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>1&&n%10<5&&(n%100<10||n%100>20)?1:2],p2=n=>String(n).padStart(2,'0');
+let past=false;const io=new IntersectionObserver(e=>{past=!e[0].isIntersecting;tick()});
+function tick(){
+ const t=Math.floor((end-Date.now())/1000),on=t>0;
+ $('salebar').hidden=!(on&&past);
+ document.querySelectorAll('.cd').forEach(c=>c.hidden=!on);
+ if(!on)return;
+ const d=t/86400|0,h=t%86400/3600|0,m=t%3600/60|0,s=t%60;
+ $('salebar').querySelector('.left').textContent=(d?d+' '+w(d,['день','дня','дней'])+' ':'')+[h,m,s].map(p2).join(':');
+ const U=[[h,'ч'],[m,'мин'],[s,'сек']];if(d)U.unshift([d,w(d,['день','дня','дней'])]);
+ document.querySelectorAll('.cd').forEach(c=>c.innerHTML=`<small>${esc(C.sale.label)}</small><div>${U.map((u,i)=>`<span><b>${d&&!i?u[0]:p2(u[0])}</b>${u[1]}</span>`).join('')}</div>`);
+}
+$('saletext').textContent=C.sale?.bar||'';tick();if(end>Date.now()){setInterval(tick,1000);io.observe($('hero'))}}
+// ---------- видео и фото шоурума ----------
+{const pl='<span class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>',G=C.media;
+$('media').innerHTML=G.map((m,i)=>m.reel?`<div class="reel"><img src="${m.poster}" alt="${esc(m.text)}"><span class="cap">${esc(m.text)}</span><button type="button" class="snd" hidden>Включить звук</button></div>`:m.video?`<button type="button" class="vid" data-v="${i}"><img src="${m.poster}" alt="" loading="lazy">${pl}<span class="cap">${esc(m.text)}</span></button>`:`<div><img src="${m.image}" alt="${esc(m.text)}" loading="lazy"></div>`).join('');
+const block=framed&&!live,R=$('media').querySelector('.reel'),rm=G.find(m=>m.reel);
+if(R&&!block&&!navigator.connection?.saveData){
+ const v=Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,preload:'none',poster:rm.poster});v.setAttribute('playsinline','');
+ const snd=R.querySelector('.snd');
+ const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!v.src)v.src=rm.video;v.play().catch(()=>v.controls=true)}else v.pause()},{threshold:.35});
+ v.onplaying=()=>{if(!v.isConnected||snd.hidden)snd.hidden=false};v.onerror=()=>v.remove();
+ R.querySelector('img').after(v);io.observe(R);
+ snd.onclick=()=>{v.muted=!v.muted;snd.textContent=v.muted?'Включить звук':'Выключить звук'};
+}
+$('media').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;
+ if(block){b.querySelector('.cap').textContent='В предпросмотре видео не загружается, на сайте оно включится';return}
+ const m=G[b.dataset.v],d=document.createElement('div'),v=Object.assign(document.createElement('video'),{src:m.video,poster:m.poster,controls:true,playsInline:true});d.append(v);b.replaceWith(d);v.play().catch(()=>{});goal('video')})}
+// ---------- слайдеры на телефоне ----------
+const phone=matchMedia('(max-width:760px)');
+document.querySelectorAll('.nav').forEach(n=>{
+ const el=$(n.dataset.for),ar=d=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+ n.innerHTML=`<button type="button" aria-label="Назад">${ar('M15 5l-7 7 7 7')}</button><span></span><button type="button" aria-label="Вперёд">${ar('M9 5l7 7-7 7')}</button>`;
+ const pos=c=>c.offsetLeft-el.firstElementChild.offsetLeft;
+ const cur=()=>{const k=[...el.children];if(el.scrollLeft+el.clientWidth>=el.scrollWidth-4)return k.length-1;let b=0;k.forEach((c,i)=>{if(Math.abs(pos(c)-el.scrollLeft)<Math.abs(pos(k[b])-el.scrollLeft))b=i});return b};
+ const to=i=>{const k=el.children,j=(i+k.length)%k.length;el.scrollTo({left:pos(k[j]),behavior:still?'instant':'smooth'})};
+ const lab=()=>{if(phone.matches)n.children[1].textContent=`${cur()+1} из ${el.children.length}`};
+ el.addEventListener('scroll',lab,{passive:true});phone.addEventListener('change',lab);lab();
+ let run=!still&&n.dataset.for!=='media',seen=false;const io=new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.45});io.observe(el);
+ const stop=()=>run=false;for(const x of['pointerdown','touchstart','keydown','focusin'])el.addEventListener(x,stop,{passive:true});
+ n.children[0].onclick=()=>{stop();to(cur()-1)};n.children[2].onclick=()=>{stop();to(cur()+1)};
+ setInterval(()=>{if(run&&seen&&phone.matches&&!document.hidden)to(cur()+1)},3500);
+});
+// снег
+if(C.season==='newyear'&&!still){
+ const c=$('snow'),x=c.getContext('2d');let F=[],seen=true;
+ const fit=()=>{c.width=c.clientWidth;c.height=c.clientHeight;F=Array.from({length:Math.min(90,c.width/12|0)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:1+Math.random()*2.6,p:Math.random()*6}))};
+ const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(c);
+ const step=t=>{if(seen){x.clearRect(0,0,c.width,c.height);x.fillStyle='#ffffffc8';for(const f of F){f.y+=.25+f.r*.22;f.x+=Math.sin(t/1400+f.p)*.35;if(f.y>c.height){f.y=-4;f.x=Math.random()*c.width}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}}requestAnimationFrame(step)};
+ fit();addEventListener('resize',fit);requestAnimationFrame(step);
+}
 draw();
 if(live){
  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
