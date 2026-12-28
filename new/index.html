@@ -7,7 +7,7 @@
 <style>
 :root{color-scheme:light;--wall:#12463a;--deep:#0c332a;--leaf:#a9cf46;--ink:#14231e;--soft:#4b5c55;--tint:#edf2ea;--line:#d3ddd2;--red:#c62f22}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:124px}
 body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 "Golos Text",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Geologica,"Golos Text",Arial,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,4.4vw,44px)}p{margin:0}img{max-width:100%;height:auto;display:block}a{color:inherit}
@@ -27,7 +27,7 @@ header img{width:132px}nav{display:flex;gap:24px;margin-left:auto}
 nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decoration:underline}
 .tel{font:700 21px/1 Geologica,Arial,sans-serif;text-decoration:none;white-space:nowrap;padding:12px 0}
 .salebar{background:var(--red);color:#fff;font-size:17px}.salebar[hidden]{display:none}header .salebar .w{min-height:48px;justify-content:center;gap:8px 20px}.salebar .left{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}.salebar b{font-weight:500}
-.salebar a{font-weight:700;padding:10px 0;text-underline-offset:4px}
+.salebar a{flex:none;font-weight:700;padding:10px 0;text-underline-offset:4px}
 .cd{margin:0 0 26px}.cd small{display:block;font-size:17px;color:#e2eee8;margin-bottom:8px}.cd div{display:flex;gap:8px}
 .cd span{background:#fff;color:var(--ink);border-radius:10px;width:76px;padding:9px 0 7px;text-align:center;font-size:15px;line-height:1.2}.cd b{display:block;font:700 32px/1.05 Geologica,Arial;font-variant-numeric:tabular-nums}
 @media(max-width:760px){.salebar{font-size:15px}header .salebar .w{justify-content:space-between;min-height:44px}.cd{margin-bottom:18px}.cd span{width:auto;flex:1;padding:7px 0 5px}.cd b{font-size:27px}}
@@ -40,7 +40,7 @@ nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decor
 <nav><a href="#catalog">Каталог</a><a href="#new">Новинки</a><a href="#tech">Технологии</a><a href="#shop">О нас</a><a href="#contacts">Контакты</a></nav>
 <a class="tel" href="tel:+998935051455">+998 93 505-14-55</a>
 </div>
-<div class="salebar" id="salebar" hidden><div class="w"><span><b id="saletext"></b> <span class="left"></span></span><a href="#catalog">Выбрать</a></div></div></header>
+<div class="salebar" id="salebar" hidden><div class="w"><span><b id="saletext"></b> <span class="left"></span></span><a href="#contacts">Связаться</a></div></div></header>
 
 <style>
 .hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 72% 58%,#2c7a5f 0,#12463a 42%,#092a22 100%)}
@@ -106,18 +106,28 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:20px;paddi
 </div></section>
 
 <style>
-.adv{text-align:center;padding-bottom:clamp(30px,4vw,56px)}
-.adv .row{display:flex;justify-content:center;align-items:center;margin-top:44px;position:relative}
-.adv .row::after{content:"";position:absolute;z-index:0;left:4%;right:4%;bottom:-34px;height:70px;border-radius:50%;background:radial-gradient(closest-side,#12463a38,#12463a00)}
-.adv p{position:relative;z-index:2;flex:0 1 264px;aspect-ratio:1;border-radius:50%;display:grid;align-content:center;justify-items:center;color:#fff;font-weight:600;font-size:clamp(16px,1.6vw,20px);line-height:1.2;background:radial-gradient(circle at 34% 22%,#3d8a5c 0,#1c5f49 46%,#12463a 100%);box-shadow:inset 0 0 0 7px #ffffff1f}
-.adv p b{font:700 clamp(60px,7.4vw,96px)/1 Geologica,Arial;color:var(--leaf);margin-block:4px}
-.adv i{position:relative;z-index:1;flex:0 0 74px;height:74px;border-radius:50%;margin-inline:-12px;background:linear-gradient(#eaf4cf,#bfdc77)}.adv i:nth-of-type(2){transform:translateY(26px)}
-.adv .pay{margin-top:58px;font-size:20px}
-@media(max-width:760px){.adv .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}.adv i{display:none}.adv p{font-size:16px}.adv p b{font-size:58px}.adv .pay{margin-top:44px;font-size:18px}}
+.adv{padding-top:0}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(270px,auto));gap:18px;margin-top:30px}
+.why>div{position:relative;overflow:hidden;border-radius:18px;padding:clamp(18px,2.2vw,30px);display:flex;flex-direction:column;justify-content:space-between;gap:14px;font-size:clamp(18px,1.6vw,21px);line-height:1.25;font-weight:500}
+.why b{font:700 clamp(54px,6vw,84px)/.95 Geologica,Arial;display:block;letter-spacing:-.02em;white-space:nowrap}.why b small{font-size:.42em;letter-spacing:0;margin-right:.18em}.why b small+small,.why b .u{font-size:.42em;letter-spacing:0;margin:0 0 0 .18em}
+.why .a{grid-column:span 2;grid-row:span 2;color:#fff;background:linear-gradient(#0c332a00 30%,#0c332aeb 88%),url(img/showroom.jpg) 50% 60%/cover;justify-content:flex-end;font-size:clamp(20px,2vw,26px)}.why .a b{font-size:clamp(92px,12vw,168px)}
+.why .b{background:var(--leaf);color:#10261f}
+.why .c{background:var(--tint)}.why .c svg{width:min(100%,170px);height:auto;align-self:flex-end;color:var(--wall)}
+.why .d{grid-column:span 2;background:radial-gradient(circle at 82% 50%,#2f8063,#12463a 62%);color:#fff}
+.why .d img{position:absolute;right:-7%;top:50%;width:60%;transform:translateY(-50%) rotate(-4deg);filter:drop-shadow(0 16px 14px #04201966)}.why .d>span,.why .d b{position:relative;z-index:1}
+.pay{margin-top:18px;border:2px solid var(--line);border-radius:18px;padding:18px clamp(18px,2.2vw,30px);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;font-size:20px}
+.pay p{flex:1 1 320px}
+@media(max-width:860px){.why{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:12px;margin-top:22px}.why .a{grid-row:auto;min-height:310px}.why .b,.why .c{min-height:210px}.why .d{min-height:210px}.why .c svg{width:104px}.pay{margin-top:12px;font-size:18px}.pay .btn{width:100%}}
 </style>
 <section class="sec adv" id="why"><div class="w"><h2>Почему выбирают Ecomatras</h2>
-<div class="row"><p>На рынке<b>10</b>лет</p><i></i><p><b>99%</b>довольных<br>покупателей</p><i></i><p>Гарантия до<b>10</b>лет</p><i></i><p>Доставка до<b>3</b>дней</p></div>
-<div class="pay">Можно в рассрочку через <strong>Uzum Nasiya</strong> и <strong>Zoodpay</strong></div></div></section>
+<div class="why">
+<div class="a"><p><b>10<span class="u">лет</span></b>на рынке, со своим шоурумом в Ташкенте</p></div>
+<div class="b"><b>99%</b><span>довольных покупателей</span></div>
+<div class="c"><p><b><small>до</small>3<span class="u">дней</span></b><span style="display:block;margin-top:8px">доставка</span></p><svg viewBox="0 0 170 84" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M28 66H8V12h96v54H64M104 28h30l28 20v18h-14M104 66h8"/><circle cx="46" cy="67" r="13" fill="#a9cf46"/><circle cx="130" cy="67" r="13" fill="#a9cf46"/><path d="M122 38h12l12 10h-24z" fill="#fff"/></svg></div>
+<div class="d"><b><small>до</small>10<span class="u">лет</span></b><span>гарантии на матрасы</span><img src="img/banner-latex.webp" alt="" loading="lazy"></div>
+</div>
+<div class="pay"><p>Рассрочка через <strong>Uzum Nasiya</strong> и <strong>Zoodpay</strong></p><a class="btn" href="#contacts">Узнать условия</a></div>
+</div></section>
 
 <style>
 .new{background:var(--tint)}
